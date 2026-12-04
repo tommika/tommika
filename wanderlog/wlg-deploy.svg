@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <style>
+    .client { fill: #ffffff; stroke: #333; stroke-width: 1.5; }
+    .container { fill: #d5e8d4; stroke: #82b366; stroke-width: 2; }
+    .aws { fill: #fdebd3; stroke: #d79b00; stroke-width: 1.5; }
+    .ext { fill: #dae8fc; stroke: #6c8ebf; stroke-width: 1.5; }
+    .host { fill: #fafafa; stroke: #555; stroke-width: 1.5; }
+    .req { stroke: #333; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    .dep { stroke: #333; stroke-width: 1.3; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+    .title { font-weight: 600; }
+    .small { font-size: 12px; fill: #444; }
+    .label { font-size: 12px; fill: #333; font-style: italic; }
+  </style>
+
+  <rect width="1100" height="760" fill="#ffffff"/>
+
+  <!-- Clients -->
+  <rect class="client" x="290" y="30" width="150" height="70" rx="8"/>
+  <text x="365" y="58" text-anchor="middle" class="title">Web browser</text>
+  <text x="365" y="78" text-anchor="middle" class="small">wanderlog web app</text>
+
+  <rect class="client" x="455" y="30" width="150" height="70" rx="8"/>
+  <text x="530" y="58" text-anchor="middle" class="title">iPhone</text>
+  <text x="530" y="78" text-anchor="middle" class="small">Wanderlog Sync app</text>
+
+  <rect class="client" x="620" y="30" width="150" height="70" rx="8"/>
+  <text x="695" y="58" text-anchor="middle" class="title">Python tools</text>
+  <text x="695" y="78" text-anchor="middle" class="small">scripts, smoketest</text>
+
+  <!-- Map tiles (fetched by the browser) -->
+  <rect class="ext" x="840" y="30" width="230" height="70" rx="8"/>
+  <text x="955" y="58" text-anchor="middle" class="title">Map tiles</text>
+  <text x="955" y="78" text-anchor="middle" class="small">Thunderforest, USGS, OSM</text>
+  <path class="dep" d="M365,30 V14 H955 V28"/>
+
+  <!-- Cognito -->
+  <rect class="aws" x="30" y="30" width="200" height="70" rx="8"/>
+  <text x="130" y="58" text-anchor="middle" class="title">Amazon Cognito</text>
+  <text x="130" y="78" text-anchor="middle" class="small">sign-in, OAuth 2.0 + PKCE</text>
+  <path class="req" d="M290,50 H233"/>
+  <text x="260" y="40" text-anchor="middle" class="label">sign in</text>
+
+  <!-- Site -->
+  <rect class="client" x="290" y="140" width="480" height="40" rx="8"/>
+  <text x="530" y="165" text-anchor="middle">Wanderlog site over HTTPS  (REST + GraphQL APIs)</text>
+  <path class="req" d="M365,100 V137"/>
+  <path class="req" d="M530,100 V137"/>
+  <path class="req" d="M695,100 V137"/>
+
+  <!-- Route 53 -->
+  <rect class="aws" x="30" y="135" width="200" height="50" rx="8"/>
+  <text x="130" y="157" text-anchor="middle" class="title">Route 53</text>
+  <text x="130" y="175" text-anchor="middle" class="small">DNS, certificate challenge</text>
+  <path class="dep" d="M290,160 H233" marker-end="none" style="marker-end:none"/>
+
+  <!-- EC2 instance -->
+  <rect class="host" x="280" y="215" width="490" height="345" rx="6"/>
+  <text x="525" y="548" text-anchor="middle" class="title">AWS EC2 instance (Docker Compose)</text>
+
+  <rect class="container" x="420" y="235" width="210" height="44" rx="4"/>
+  <text x="525" y="262" text-anchor="middle">nginx (TLS, Let's Encrypt)</text>
+  <path class="req" d="M530,180 V232"/>
+
+  <rect class="container" x="300" y="315" width="210" height="80" rx="4"/>
+  <text x="405" y="340" text-anchor="middle" class="title">server (Go)</text>
+  <text x="405" y="360" text-anchor="middle" class="small">APIs, web app files,</text>
+  <text x="405" y="377" text-anchor="middle" class="small">token checks, AI titles</text>
+  <path class="req" d="M470,279 V312"/>
+
+  <rect class="container" x="540" y="315" width="210" height="80" rx="4"/>
+  <text x="645" y="340" text-anchor="middle" class="title">job runner (Go)</text>
+  <text x="645" y="360" text-anchor="middle" class="small">locations, narratives,</text>
+  <text x="645" y="377" text-anchor="middle" class="small">maintenance, pruning</text>
+
+  <!-- PostgreSQL cylinder -->
+  <path class="container" d="M425,438 v62 a100,14 0 0 0 200,0 v-62"/>
+  <ellipse class="container" cx="525" cy="438" rx="100" ry="14"/>
+  <text x="525" y="474" text-anchor="middle" class="title">PostgreSQL</text>
+  <text x="525" y="493" text-anchor="middle" class="small">activities, tracks, job queue</text>
+  <path class="req" d="M440,395 V425"/>
+  <path class="req" d="M610,395 V425"/>
+  <text x="525" y="412" text-anchor="middle" class="label">events and jobs</text>
+
+  <!-- Token validation -->
+  <path class="dep" d="M300,345 H255 V82 H233"/>
+  <text x="250" y="232" text-anchor="end" class="label">JWKS</text>
+
+  <!-- AWS services on the left -->
+  <rect class="aws" x="30" y="375" width="200" height="50" rx="8"/>
+  <text x="130" y="397" text-anchor="middle" class="title">Secrets Manager</text>
+  <text x="130" y="415" text-anchor="middle" class="small">API keys, DB password</text>
+  <path class="dep" d="M280,400 H233"/>
+
+  <rect class="aws" x="30" y="440" width="200" height="50" rx="8"/>
+  <text x="130" y="462" text-anchor="middle" class="title">Amazon S3</text>
+  <text x="130" y="480" text-anchor="middle" class="small">nightly database backups</text>
+  <path class="dep" d="M425,465 H233"/>
+
+  <!-- External services on the right -->
+  <rect class="ext" x="840" y="205" width="230" height="60" rx="8"/>
+  <text x="955" y="230" text-anchor="middle" class="title">Claude API (Anthropic)</text>
+  <text x="955" y="249" text-anchor="middle" class="small">narratives and titles</text>
+  <path class="dep" d="M770,235 H837"/>
+
+  <rect class="ext" x="840" y="300" width="230" height="70" rx="8"/>
+  <text x="955" y="324" text-anchor="middle" class="title">OpenStreetMap</text>
+  <text x="955" y="342" text-anchor="middle" class="small">Nominatim, Overpass,</text>
+  <text x="955" y="358" text-anchor="middle" class="small">Wikidata, Wikipedia</text>
+  <path class="dep" d="M750,345 H837"/>
+
+  <rect class="ext" x="840" y="405" width="230" height="60" rx="8"/>
+  <text x="955" y="430" text-anchor="middle" class="title">Garmin Connect</text>
+  <text x="955" y="449" text-anchor="middle" class="small">activity import</text>
+  <path class="dep" d="M770,435 H837"/>
+
+  <!-- Deployment -->
+  <path class="container" d="M300,615 v50 a75,12 0 0 0 150,0 v-50" style="fill:#fdebd3;stroke:#d79b00;stroke-width:1.5"/>
+  <ellipse cx="375" cy="615" rx="75" ry="12" style="fill:#fdebd3;stroke:#d79b00;stroke-width:1.5"/>
+  <text x="375" y="648" text-anchor="middle" class="title">Amazon ECR</text>
+  <text x="375" y="666" text-anchor="middle" class="small">server and jobs images</text>
+  <path class="dep" d="M375,600 V563"/>
+  <text x="383" y="586" class="label">pull</text>
+
+  <rect class="client" x="540" y="610" width="230" height="64" rx="8"/>
+  <text x="655" y="635" text-anchor="middle" class="title">awsdeploy</text>
+  <text x="655" y="654" text-anchor="middle" class="small">from a developer machine</text>
+  <path class="req" d="M540,642 H453"/>
+  <text x="497" y="634" text-anchor="middle" class="label">push</text>
+  <path class="req" d="M655,610 V563"/>
+  <text x="663" y="586" class="label">install, update</text>
+
+  <!-- Legend -->
+  <rect x="840" y="598" width="230" height="144" rx="6" fill="#f3f3f3" stroke="#999"/>
+  <rect class="container" x="855" y="608" width="40" height="18" rx="3"/>
+  <text x="915" y="622">container</text>
+  <rect class="aws" x="855" y="633" width="40" height="18" rx="3"/>
+  <text x="915" y="647">AWS service</text>
+  <rect class="ext" x="855" y="658" width="40" height="18" rx="3"/>
+  <text x="915" y="672">external service</text>
+  <path class="req" d="M855,692 H905"/>
+  <text x="915" y="697">request flow</text>
+  <path class="dep" d="M855,717 H905"/>
+  <text x="915" y="722">depends on</text>
+</svg>
